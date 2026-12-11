@@ -2,7 +2,8 @@
 
 import { revalidatePath } from 'next/cache';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
-import { verificarSeEhAdmin } from '@/lib/admin-auth';
+import { verificarAdminNoBanco } from '@/lib/admin-auth';
+import { removerImagensOrfasDoStorage } from '@/src/lib/storage-cleanup';
 import { getAdminSupabase, slugify } from '@/src/lib/posts';
 import type {
   CaseType,
@@ -17,7 +18,7 @@ async function requireAdmin() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user || !verificarSeEhAdmin(user.email)) {
+  if (!user || !(await verificarAdminNoBanco(user.id, user.email))) {
     throw new Error('Acesso não autorizado.');
   }
 
@@ -193,11 +194,18 @@ export async function excluirCaseAction(id: string) {
       .from('cases')
       .delete()
       .eq('id', id)
-      .select('slug, type')
+      .select('slug, type, cover_image, media_items')
       .maybeSingle();
 
     if (error) {
       return { success: false, error: error.message };
+    }
+
+    if (data) {
+      const mediaUrls = Array.isArray(data.media_items)
+        ? (data.media_items as CaseMediaItem[]).map((m) => m.image_url)
+        : [];
+      await removerImagensOrfasDoStorage(supabase, [data.cover_image, ...mediaUrls]);
     }
 
     revalidateAllProjectRoutes(data?.type as CaseType | undefined, data?.slug);

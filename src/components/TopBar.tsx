@@ -5,16 +5,19 @@ import type { Session } from '@supabase/supabase-js';
 
 interface TopBarProps {
   onMenuToggle: () => void;
+  menuButtonRef?: React.RefObject<HTMLButtonElement | null>;
   /** Sessão já resolvida pelo Server Component pai */
   userSession?: Session | null;
 }
 
-export function TopBar({ onMenuToggle, userSession = null }: TopBarProps) {
+export function TopBar({ onMenuToggle, menuButtonRef }: TopBarProps) {
   return (
     <header className="flex items-center justify-between py-4 px-4 md:py-6 md:px-8 gap-4 relative z-20">
       <div className="flex items-center gap-2">
         {/* Botão de menu mobile */}
         <button
+          ref={menuButtonRef}
+          type="button"
           onClick={onMenuToggle}
           className="lg:hidden text-slate-400 hover:text-white p-2 border border-white/5 hover:border-white/10 rounded-lg transition-colors"
           aria-label="Abrir menu"
@@ -67,6 +70,7 @@ export function TopBar({ onMenuToggle, userSession = null }: TopBarProps) {
           href="https://wa.me/5521993963503?text=Olá!%20Gostaria%20de%20iniciar%20um%20projeto."
           target="_blank"
           rel="noopener noreferrer"
+          data-ga-position="topbar"
           className="px-3 py-1.5 md:px-4 md:py-2 bg-blue-500/10 border border-blue-500/20 hover:border-blue-500/40 text-blue-300 hover:text-blue-200 rounded-lg text-xs md:text-sm font-medium transition-all flex items-center gap-2"
         >
           <MessageSquare size={14} className="text-blue-400" />

@@ -7,7 +7,10 @@ A MAGE Comunicação integra tecnologia e comunicação em um único ecossistema
 ## Páginas Principais
 
 - [Página Inicial](https://magecomunicacao.com.br/): Visão geral do ecossistema digital da MAGE, frentes de atuação, método M.A.G.E. e perguntas frequentes.
-- [Nossos Serviços](https://magecomunicacao.com.br/servicos): Gestão de redes sociais e criação de conteúdo, desenvolvimento de sites e landing pages, Perfil da Empresa no Google com SEO, comercial e estrutura digital.
+- [Nossos Serviços](https://magecomunicacao.com.br/servicos): Visão geral das frentes de atuação da MAGE.
+- [Gestão de Redes Sociais e Conteúdo](https://magecomunicacao.com.br/servicos/gestao-de-redes-sociais): Social media para Instagram, Facebook e TikTok com roteiros práticos para quem tem pouca disponibilidade.
+- [Criação de Sites e Landing Pages](https://magecomunicacao.com.br/servicos/criacao-de-sites-e-landing-pages): Desenvolvimento web ultrarrápido em Next.js com foco em SEO e conversão.
+- [Perfil da Empresa no Google e SEO](https://magecomunicacao.com.br/servicos/perfil-da-empresa-no-google-seo): Criação, otimização e gestão do Google Meu Negócio integrada a SEO local.
 - [Portfólio e Projetos](https://magecomunicacao.com.br/projetos): Hub de cases divididos por frente de atuação.
 - [Projetos de Sites e Landing Pages](https://magecomunicacao.com.br/projetos/sites): Sites institucionais e landing pages entregues com alta velocidade e foco em conversão.
 - [Cases de Gestão de Redes Sociais](https://magecomunicacao.com.br/projetos/redes-sociais): Perfis gerenciados com prints de métricas e análises de antes e depois.

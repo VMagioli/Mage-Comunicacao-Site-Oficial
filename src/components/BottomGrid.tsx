@@ -39,6 +39,7 @@ export function BottomGrid() {
               href={WHATSAPP_CTA_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-ga-position="cta_final_home"
               className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 text-white font-medium rounded-xl shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-all duration-300 text-sm md:text-base group"
             >
               <MessageSquare size={18} className="text-white" />

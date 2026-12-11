@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "provider": {
+    "name": "MAGE Comunicação",
+    "url": "https://magecomunicacao.com.br",
+    "location": "Rio de Janeiro, RJ, Brasil",
+    "service_area": "Brasil (atendimento remoto nacional)"
+  },
+  "discovery": {
+    "llms_txt": "https://magecomunicacao.com.br/llms.txt",
+    "ai_catalog": "https://magecomunicacao.com.br/.well-known/ai-catalog.json",
+    "sitemap": "https://magecomunicacao.com.br/sitemap.xml"
+  },
+  "actions": [
+    {
+      "name": "solicitar_orcamento_mage",
+      "description": "Formulário declarativo WebMCP para solicitar diagnóstico estratégico ou orçamento na MAGE Comunicação.",
+      "url": "https://magecomunicacao.com.br/contato"
+    }
+  ]
+}

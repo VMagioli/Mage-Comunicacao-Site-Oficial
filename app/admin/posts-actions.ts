@@ -2,8 +2,10 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { cookies } from 'next/headers';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
-import { verificarSeEhAdmin } from '@/lib/admin-auth';
+import { verificarAdminNoBanco, ADMIN_SESSION_COOKIE } from '@/lib/admin-auth';
+import { removerImagensOrfasDoStorage } from '@/src/lib/storage-cleanup';
 import {
   getAdminSupabase,
   slugify,
@@ -17,7 +19,7 @@ async function requireAdmin() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user || !verificarSeEhAdmin(user.email)) {
+  if (!user || !(await verificarAdminNoBanco(user.id, user.email))) {
     throw new Error('Acesso não autorizado.');
   }
 
@@ -181,11 +183,15 @@ export async function excluirPostAction(id: string) {
       .from('posts')
       .delete()
       .eq('id', id)
-      .select('slug')
+      .select('slug, cover_image')
       .maybeSingle();
 
     if (error) {
       return { success: false, error: error.message };
+    }
+
+    if (data?.cover_image) {
+      await removerImagensOrfasDoStorage(supabase, [data.cover_image]);
     }
 
     revalidatePath('/conteudos');
@@ -201,7 +207,9 @@ export async function excluirPostAction(id: string) {
 
 export async function sairAdminAction() {
   const supabase = await createServerSupabaseClient();
-  await supabase.auth.signOut();
+  await supabase.auth.signOut({ scope: 'global' });
+  const cookieStore = await cookies();
+  cookieStore.delete(ADMIN_SESSION_COOKIE);
   redirect('/login');
 }
 

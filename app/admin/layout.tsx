@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { FileText, FolderKanban, PlusCircle, ExternalLink, LogOut } from 'lucide-react';
+import { cookies } from 'next/headers';
+import { FileText, FolderKanban, ShieldCheck, PlusCircle, ExternalLink, LogOut } from 'lucide-react';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
-import { verificarSeEhAdmin } from '@/lib/admin-auth';
+import { verificarAdminNoBanco, ADMIN_SESSION_COOKIE } from '@/lib/admin-auth';
 import { sairAdminAction } from './posts-actions';
 
 export const metadata: Metadata = {
@@ -19,6 +20,9 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const cookieStore = await cookies();
+  const hasBrowserSession = cookieStore.get(ADMIN_SESSION_COOKIE)?.value === '1';
+
   const supabase = await createServerSupabaseClient();
   const {
     data: { user },
@@ -28,8 +32,19 @@ export default async function AdminLayout({
     redirect('/login?next=/admin');
   }
 
-  if (!verificarSeEhAdmin(user.email)) {
+  if (!hasBrowserSession) {
+    redirect('/login?reason=session_ended');
+  }
+
+  const isAdmin = await verificarAdminNoBanco(user.id, user.email);
+  if (!isAdmin) {
     redirect('/login?error=unauthorized');
+  }
+
+  // Se o admin ativou 2FA (aal2), não permite entrar com sessão aal1
+  const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aalData?.nextLevel === 'aal2' && aalData?.currentLevel !== 'aal2') {
+    redirect('/login?step=mfa');
   }
 
   return (
@@ -49,7 +64,7 @@ export default async function AdminLayout({
               </div>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-2 text-xs">
+            <nav className="hidden md:flex items-center gap-1.5 text-xs">
               <Link
                 href="/admin"
                 className="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors inline-flex items-center gap-1.5"
@@ -72,6 +87,13 @@ export default async function AdminLayout({
                 Novo Conteúdo
               </Link>
               <Link
+                href="/admin/seguranca"
+                className="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors inline-flex items-center gap-1.5"
+              >
+                <ShieldCheck size={14} className="text-amber-400" />
+                Segurança (2FA)
+              </Link>
+              <Link
                 href="/"
                 target="_blank"
                 className="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors inline-flex items-center gap-1.5"
@@ -83,7 +105,7 @@ export default async function AdminLayout({
           </div>
 
           <div className="flex items-center gap-3 text-xs">
-            <span className="hidden sm:inline text-slate-400 font-mono text-[11px]">
+            <span className="hidden lg:inline text-slate-400 font-mono text-[11px]">
               {user.email}
             </span>
             <form action={sairAdminAction}>

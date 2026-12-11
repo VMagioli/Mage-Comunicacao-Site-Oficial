@@ -39,10 +39,10 @@ export function PrivacyPolicyPage() {
           </p>
           <ul className="list-disc pl-5 space-y-2 text-xs text-slate-400">
             <li>
-              <strong className="text-white">Formulário de Briefing/Contato:</strong> Quando você entra em contato, coletamos seu Nome, E-mail, tipo de projeto, orçamento estimado e descrição da sua ideia. Esses dados são utilizados exclusivamente para analisar sua demanda e retornar o contato comercial.
+              <strong className="text-white">Formulário de Briefing/Contato:</strong> Quando você entra em contato, coletamos seu Nome, E-mail, Telefone (WhatsApp), tipo de projeto, orçamento estimado e descrição da sua ideia. Esses dados são utilizados exclusivamente para analisar sua demanda e retornar o contato comercial (incluindo atendimento via WhatsApp/Meta quando acionado por você).
             </li>
             <li>
-              <strong className="text-white">Cookies e Dados de Navegação:</strong> Coletamos informações de navegação genéricas (páginas mais acessadas, localização geográfica aproximada, tempo de sessão) de forma anônima para melhorar o desempenho do site e a experiência do usuário.
+              <strong className="text-white">Cookies, Google Analytics 4 e Infraestrutura:</strong> Utilizamos o Google Analytics 4 (mediante seu controle de cookies) para métricas agregadas de navegação e a infraestrutura de banco de dados Supabase com acesso administrativo restrito e criptografia em trânsito (HTTPS/TLS) para gestão de conteúdos do site.
             </li>
           </ul>
         </div>
@@ -84,8 +84,8 @@ export function PrivacyPolicyPage() {
           <p className="text-xs font-light leading-relaxed text-slate-400">
             Esta política poderá ser revisada periodicamente para refletir melhorias em nossos processos internos ou ajustes em regulamentações jurídicas. A data da última atualização é sempre mantida visível ao final do documento.
           </p>
-          <p className="text-[10px] font-mono text-slate-500 pt-4 border-t border-white/5">
-            Última modificação: 05 de Julho de 2026.
+          <p className="text-[10px] font-mono text-slate-400 pt-4 border-t border-white/5">
+            Última modificação: 11 de Dezembro de 2026.
           </p>
         </div>
 

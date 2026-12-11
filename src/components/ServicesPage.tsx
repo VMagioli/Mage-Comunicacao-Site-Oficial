@@ -20,6 +20,7 @@ const DETAILED_SERVICES = [
     iconColor: 'text-blue-400',
     bgIcon: 'bg-blue-500/5',
     projectTypeId: 'branding',
+    detailHref: '/servicos/gestao-de-redes-sociais',
   },
   {
     icon: Palette,
@@ -38,6 +39,9 @@ const DETAILED_SERVICES = [
     iconColor: 'text-purple-400',
     bgIcon: 'bg-purple-500/5',
     projectTypeId: 'web',
+    detailHref: '/servicos/criacao-de-sites-e-landing-pages',
+    secondaryDetailHref: '/servicos/perfil-da-empresa-no-google-seo',
+    secondaryDetailLabel: 'Ver Google & SEO',
   },
   {
     icon: Cpu,
@@ -129,11 +133,30 @@ export function ServicesPage() {
               </div>
 
               {/* Bottom indicator */}
-              <div className="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono text-slate-400">
-                <span>Mage Service #{index + 1}</span>
+              <div className="pt-4 border-t border-white/5 flex flex-wrap justify-between items-center gap-3 text-xs font-mono text-slate-400">
+                <div className="flex flex-wrap items-center gap-3">
+                  {'detailHref' in service && service.detailHref ? (
+                    <Link
+                      href={service.detailHref}
+                      className="text-blue-400 hover:text-blue-300 transition-colors inline-flex items-center gap-1"
+                    >
+                      Ver detalhes <ArrowRight size={12} />
+                    </Link>
+                  ) : (
+                    <span>Mage Service #{index + 1}</span>
+                  )}
+                  {'secondaryDetailHref' in service && service.secondaryDetailHref && (
+                    <Link
+                      href={service.secondaryDetailHref}
+                      className="text-emerald-400 hover:text-emerald-300 transition-colors inline-flex items-center gap-1"
+                    >
+                      {service.secondaryDetailLabel} <ArrowRight size={12} />
+                    </Link>
+                  )}
+                </div>
                 <Link
                   href={`/contato?tipo=${service.projectTypeId}`}
-                  className="flex items-center gap-1 hover:text-white transition-colors text-xs font-mono text-slate-400"
+                  className="flex items-center gap-1 hover:text-white transition-colors text-xs font-mono text-slate-300"
                 >
                   Solicitar Orçamento <ArrowRight size={12} />
                 </Link>

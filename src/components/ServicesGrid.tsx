@@ -22,7 +22,8 @@ const HOME_SERVICES = [
       'Posicionamento de marca e calendário editorial estratégico',
       'Gestão de tráfego pago orientada à demanda qualificada',
     ],
-    href: '/contato?tipo=branding',
+    href: '/servicos/gestao-de-redes-sociais',
+    ctaLabel: 'Saiba como funciona',
     accentLine: 'bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]',
     iconClass: 'border-blue-500/20 bg-blue-500/10 text-blue-400',
     badgeClass: 'bg-blue-500/10 text-blue-300 border-blue-500/20',
@@ -40,7 +41,8 @@ const HOME_SERVICES = [
       'Design exclusivo pensado para celular e desktop',
       'Integrações com WhatsApp, formulários e manutenção contínua',
     ],
-    href: '/contato?tipo=web',
+    href: '/servicos/criacao-de-sites-e-landing-pages',
+    ctaLabel: 'Saiba como funciona',
     accentLine: 'bg-purple-500 shadow-[0_0_10px_rgba(168,85,247,0.5)]',
     iconClass: 'border-purple-500/20 bg-purple-500/10 text-purple-400',
     badgeClass: 'bg-purple-500/10 text-purple-300 border-purple-500/20',
@@ -58,7 +60,8 @@ const HOME_SERVICES = [
       'SEO técnico, local e semântico para Google e buscadores com IA',
       'Estrutura de páginas voltada para atrair tráfego orgânico',
     ],
-    href: '/contato?tipo=web',
+    href: '/servicos/perfil-da-empresa-no-google-seo',
+    ctaLabel: 'Saiba como funciona',
     accentLine: 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]',
     iconClass: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400',
     badgeClass: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
@@ -77,6 +80,7 @@ const HOME_SERVICES = [
       'Dashboards e indicadores para decisões baseadas em dados',
     ],
     href: '/contato?tipo=commercial',
+    ctaLabel: 'Solicitar orçamento',
     accentLine: 'bg-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.5)]',
     iconClass: 'border-cyan-500/20 bg-cyan-500/10 text-cyan-400',
     badgeClass: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/20',
@@ -155,9 +159,9 @@ export function ServicesGrid() {
                 <div className={`w-10 h-[2.5px] rounded-full ${service.accentLine}`} />
                 <Link
                   href={service.href}
-                  className="text-xs font-mono text-slate-400 hover:text-white transition-colors flex items-center gap-1"
+                  className="text-xs font-mono text-slate-300 hover:text-white transition-colors flex items-center gap-1"
                 >
-                  Solicitar orçamento <ArrowUpRight size={13} />
+                  {service.ctaLabel} <ArrowUpRight size={13} />
                 </Link>
               </div>
             </article>

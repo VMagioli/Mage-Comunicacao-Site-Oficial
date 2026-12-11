@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "name": "MAGE Comunicação",
+  "description": "Agência digital com base no Rio de Janeiro e atendimento nacional remoto, especializada em gestão de redes sociais, criação de sites e landing pages e Perfil da Empresa no Google com SEO.",
+  "url": "https://magecomunicacao.com.br",
+  "llms_txt": "https://magecomunicacao.com.br/llms.txt",
+  "sitemap": "https://magecomunicacao.com.br/sitemap.xml",
+  "contact": {
+    "email": "contato@magecomunicacao.com.br",
+    "whatsapp": "https://wa.me/5521993963503",
+    "contact_page": "https://magecomunicacao.com.br/contato"
+  },
+  "resources": [
+    {
+      "name": "Gestão de Redes Sociais e Conteúdo",
+      "url": "https://magecomunicacao.com.br/servicos/gestao-de-redes-sociais"
+    },
+    {
+      "name": "Criação de Sites e Landing Pages",
+      "url": "https://magecomunicacao.com.br/servicos/criacao-de-sites-e-landing-pages"
+    },
+    {
+      "name": "Perfil da Empresa no Google e SEO",
+      "url": "https://magecomunicacao.com.br/servicos/perfil-da-empresa-no-google-seo"
+    },
+    {
+      "name": "Portfólio e Cases",
+      "url": "https://magecomunicacao.com.br/projetos"
+    },
+    {
+      "name": "Hub de Conteúdos",
+      "url": "https://magecomunicacao.com.br/conteudos"
+    }
+  ]
+}

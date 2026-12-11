@@ -10,9 +10,19 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: ['/portal/', '/admin/', '/api/', '/auth/'],
       },
-      // Allow AI Bots explicit access for GEO & AIO discovery
       {
-        userAgent: ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Bytespider', 'CCBot', 'Google-Extended', 'Cohere-ai'],
+        userAgent: [
+          'GPTBot',
+          'OAI-SearchBot',
+          'ChatGPT-User',
+          'ClaudeBot',
+          'PerplexityBot',
+          'Google-Extended',
+          'Applebot-Extended',
+          'Bytespider',
+          'CCBot',
+          'Cohere-ai',
+        ],
         allow: '/',
         disallow: ['/portal/', '/admin/', '/api/', '/auth/'],
       },

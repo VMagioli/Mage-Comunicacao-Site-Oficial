@@ -34,6 +34,7 @@ import {
   type PostStatus,
 } from '@/src/lib/posts';
 import { MarkdownRenderer } from '@/src/components/blog/MarkdownRenderer';
+import { compressImageToWebP } from '@/src/lib/image-compression';
 import { salvarPostAction } from '@/app/admin/posts-actions';
 
 interface PostEditorProps {
@@ -77,8 +78,9 @@ export function PostEditor({ initialPost }: PostEditorProps) {
   };
 
   const uploadImageFile = async (file: File): Promise<string | null> => {
+    const optimized = await compressImageToWebP(file, { maxWidth: 1600, maxHeight: 1600, quality: 0.82 });
     const formData = new FormData();
-    formData.append('file', file);
+    formData.append('file', optimized);
 
     const res = await fetch('/api/admin/upload-image', {
       method: 'POST',

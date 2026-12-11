@@ -18,13 +18,14 @@ export interface GTagEvent {
   [key: string]: any;
 }
 
-// Dispara eventos personalizados para o Google Analytics 4
+// Dispara eventos personalizados para o Google Analytics 4 com transport_type: 'beacon'
 export const event = ({ action, category, label, value, ...rest }: GTagEvent) => {
   if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
     (window as any).gtag('event', action, {
       event_category: category,
       event_label: label,
-      value: value,
+      value,
+      transport_type: 'beacon',
       ...rest,
     });
   }

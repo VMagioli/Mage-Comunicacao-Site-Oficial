@@ -28,6 +28,7 @@ import {
   type ProjectCase,
 } from '@/src/lib/cases';
 import { slugify } from '@/src/lib/posts';
+import { compressImageToWebP } from '@/src/lib/image-compression';
 import { salvarCaseAction } from '@/app/admin/cases-actions';
 
 interface CaseEditorProps {
@@ -77,8 +78,13 @@ export function CaseEditor({ initialCase, defaultType = 'social' }: CaseEditorPr
   };
 
   const uploadFileToSupabase = async (file: File): Promise<string> => {
+    const optimized = await compressImageToWebP(file, {
+      maxWidth: 1600,
+      maxHeight: type === 'site' ? 4000 : 2400,
+      quality: 0.82,
+    });
     const formData = new FormData();
-    formData.append('file', file);
+    formData.append('file', optimized);
     formData.append('folder', 'cases');
 
     const res = await fetch('/api/admin/upload-image', {

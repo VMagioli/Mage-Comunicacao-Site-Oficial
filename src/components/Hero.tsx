@@ -31,6 +31,7 @@ export function Hero() {
             href={WHATSAPP_HERO_URL}
             target="_blank"
             rel="noopener noreferrer"
+            data-ga-position="hero_home"
             className="px-6 py-3.5 bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 text-white rounded-xl font-medium shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-all duration-300 flex items-center justify-center gap-2 group"
           >
             <span>Falar com um especialista</span>

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: '%s | MAGE Comunicação',
   },
   description:
-    'Digital studio especializada em criação de sites e landing pages, gestão de redes sociais (Instagram, Facebook, TikTok) e SEO com Perfil da Empresa no Google. Base no Rio de Janeiro com atendimento nacional remoto.',
+    'Digital studio no RJ com atendimento nacional: criação de sites e landing pages, gestão de redes sociais e Perfil da Empresa no Google com SEO.',
   keywords: [
     'digital studio',
     'agência digital',

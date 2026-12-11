@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     absolute: 'MAGE Comunicação — Criação de Sites, Gestão de Redes Sociais & SEO',
   },
   description:
-    'Digital studio especializado em criação de sites e landing pages, gestão de redes sociais (Instagram, Facebook, TikTok) e gestão de Perfil da Empresa no Google com SEO. Base no Rio de Janeiro com atendimento nacional remoto.',
+    'Digital studio no RJ com atendimento nacional: criação de sites e landing pages, gestão de redes sociais e Perfil da Empresa no Google com SEO.',
   alternates: {
     canonical: '/',
   },
