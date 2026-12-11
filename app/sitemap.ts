@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/servicos/gestao-de-redes-sociais`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/servicos/criacao-de-sites-e-landing-pages`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/servicos/perfil-da-empresa-no-google-seo`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/servicos/comercial-e-automacao`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/projetos`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/projetos/sites`, lastModified, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${baseUrl}/projetos/redes-sociais`, lastModified, changeFrequency: 'weekly', priority: 0.85 },

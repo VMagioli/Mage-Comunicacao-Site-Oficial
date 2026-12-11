@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Compass, Palette, Cpu, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Compass, Palette, Cpu, MapPin, CheckCircle2, ArrowRight } from 'lucide-react';
 
 const DETAILED_SERVICES = [
   {
@@ -24,29 +24,28 @@ const DETAILED_SERVICES = [
   },
   {
     icon: Palette,
-    title: 'Sites, Landing Pages & SEO no Google',
+    title: 'Sites & Landing Pages',
     description:
-      'Desenvolvimento de sites ultravelozes, landing pages de alta conversão e criação/gestão do Perfil da Empresa no Google com SEO técnico para sua empresa ser encontrada por quem já procura seus serviços.',
+      'Desenvolvimento de sites institucionais ultravelozes em Next.js e landing pages de alta conversão com design exclusivo, performance máxima e foco total em transformar visitantes em clientes.',
     deliverables: [
       'Sites Institucionais de Alta Performance (Next.js)',
       'Landing Pages e Páginas de Vendas de Alta Conversão',
-      'Criação e Gestão de Perfil da Empresa no Google (Google Meu Negócio)',
-      'SEO Técnico, Local e Semântico para Google e IAs',
-      'Blogs, Integrações e Automações Web',
-      'Manutenção Contínua e Performance Web',
+      'Design Responsivo Mobile-First & Core Web Vitals',
+      'Blogs, Hub de Conteúdos e Painel Administrativo Seguro',
+      'Integrações com WhatsApp, Formulários e Google Analytics 4',
+      'Manutenção Contínua, Segurança HTTPS/CSP e Performance Web',
     ],
     borderClass: 'border-purple-500/10 hover:border-purple-500/30',
     iconColor: 'text-purple-400',
     bgIcon: 'bg-purple-500/5',
     projectTypeId: 'web',
     detailHref: '/servicos/criacao-de-sites-e-landing-pages',
-    secondaryDetailHref: '/servicos/perfil-da-empresa-no-google-seo',
-    secondaryDetailLabel: 'Ver Google & SEO',
   },
   {
     icon: Cpu,
     title: 'Comercial & Automação',
-    description: 'Estruturamos processos comerciais e integrações que transformam a atenção gerada no digital em oportunidades reais de venda.',
+    description:
+      'Estruturamos processos comerciais, CRM e Agentes de IA que transformam a atenção gerada no digital em atendimentos imediatos e oportunidades reais de venda.',
     deliverables: [
       'Estratégia de Vendas e Funis Digitais',
       'Otimização de Processos Comerciais',
@@ -60,22 +59,26 @@ const DETAILED_SERVICES = [
     iconColor: 'text-cyan-400',
     bgIcon: 'bg-cyan-500/5',
     projectTypeId: 'commercial',
+    detailHref: '/servicos/comercial-e-automacao',
   },
   {
-    icon: Sparkles,
-    title: 'Gestão & Estrutura Digital',
-    description: 'Organizamos processos e ferramentas para sustentar o crescimento da empresa sem depender de soluções improvisadas.',
+    icon: MapPin,
+    title: 'Perfil da Empresa no Google, SEO, GEO & AEO',
+    description:
+      'Gestão e atualização contínua do Perfil da Empresa no Google (Google Meu Negócio) integradas a SEO, GEO e AEO — aumentando visualizações no Maps, ligações, rotas, credibilidade e presença nas respostas de IAs como ChatGPT, Gemini e Perplexity.',
     deliverables: [
-      'Mapeamento e Padronização de Processos',
-      'Consultoria em Estrutura Digital',
-      'Organização Operacional',
-      'Implantação de Ferramentas',
-      'Dashboards e Indicadores',
+      'Criação, Otimização e Atualização Contínua do Perfil no Google',
+      'Mais Visualizações no Google/Maps, Rotas, Ligações e Cliques no WhatsApp',
+      'Estratégia de Avaliações 5 Estrelas e Reputação Local',
+      'SEO Técnico e Local para Ranquear em Buscas de Alta Intenção',
+      'GEO & AEO: Estrutura Semântica e Dados para Recomendação em IAs',
+      'Monitoramento Mensal com Links Rastreáveis (UTM) e GA4',
     ],
     borderClass: 'border-emerald-500/10 hover:border-emerald-500/30',
     iconColor: 'text-emerald-400',
     bgIcon: 'bg-emerald-500/5',
-    projectTypeId: 'management',
+    projectTypeId: 'web',
+    detailHref: '/servicos/perfil-da-empresa-no-google-seo',
   },
 ];
 
@@ -97,18 +100,18 @@ export function ServicesPage() {
 
       {/* Services Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-        {DETAILED_SERVICES.map((service, index) => {
+        {DETAILED_SERVICES.map((service) => {
           const Icon = service.icon;
           return (
             <article
               key={service.title}
-              className={`bg-[#111923]/40 backdrop-blur-md border ${service.borderClass} rounded-2xl p-6 md:p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,0,0,0.2)]`}
+              className={`bg-[#111923]/70 border ${service.borderClass} rounded-2xl p-6 md:p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,0,0,0.2)]`}
             >
               <div>
                 {/* Header */}
                 <div className="flex items-center gap-4 mb-6">
                   <div
-                    className={`w-12 h-12 rounded-xl flex items-center justify-center ${service.bgIcon} ${service.iconColor} border border-white/5`}
+                    className={`w-12 h-12 rounded-xl flex items-center justify-center ${service.bgIcon} ${service.iconColor} border border-white/5 shrink-0`}
                   >
                     <Icon size={22} strokeWidth={1.5} />
                   </div>
@@ -117,7 +120,7 @@ export function ServicesPage() {
                   </h2>
                 </div>
 
-                <p className="text-slate-400 text-sm leading-relaxed font-light mb-6">
+                <p className="text-slate-300 text-sm leading-relaxed font-light mb-6">
                   {service.description}
                 </p>
 
@@ -133,30 +136,16 @@ export function ServicesPage() {
               </div>
 
               {/* Bottom indicator */}
-              <div className="pt-4 border-t border-white/5 flex flex-wrap justify-between items-center gap-3 text-xs font-mono text-slate-400">
-                <div className="flex flex-wrap items-center gap-3">
-                  {'detailHref' in service && service.detailHref ? (
-                    <Link
-                      href={service.detailHref}
-                      className="text-blue-400 hover:text-blue-300 transition-colors inline-flex items-center gap-1"
-                    >
-                      Ver detalhes <ArrowRight size={12} />
-                    </Link>
-                  ) : (
-                    <span>Mage Service #{index + 1}</span>
-                  )}
-                  {'secondaryDetailHref' in service && service.secondaryDetailHref && (
-                    <Link
-                      href={service.secondaryDetailHref}
-                      className="text-emerald-400 hover:text-emerald-300 transition-colors inline-flex items-center gap-1"
-                    >
-                      {service.secondaryDetailLabel} <ArrowRight size={12} />
-                    </Link>
-                  )}
-                </div>
+              <div className="pt-4 border-t border-white/5 flex flex-wrap justify-between items-center gap-3 text-xs font-mono">
+                <Link
+                  href={service.detailHref}
+                  className={`${service.iconColor} hover:underline transition-colors inline-flex items-center gap-1`}
+                >
+                  Ver detalhes <ArrowRight size={12} />
+                </Link>
                 <Link
                   href={`/contato?tipo=${service.projectTypeId}`}
-                  className="flex items-center gap-1 hover:text-white transition-colors text-xs font-mono text-slate-300"
+                  className="flex items-center gap-1 text-slate-300 hover:text-white transition-colors"
                 >
                   Solicitar Orçamento <ArrowRight size={12} />
                 </Link>

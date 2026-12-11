@@ -36,6 +36,13 @@ const ACCENT_STYLES = {
     link: 'text-emerald-400 hover:text-emerald-300',
     summaryBg: 'bg-emerald-500/[0.06] border-emerald-500/20',
   },
+  cyan: {
+    badge: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/25',
+    border: 'border-cyan-500/20',
+    check: 'text-cyan-400',
+    link: 'text-cyan-400 hover:text-cyan-300',
+    summaryBg: 'bg-cyan-500/[0.06] border-cyan-500/20',
+  },
 };
 
 export function ServiceAeoPage({ data }: { data: ServiceAeoData }) {

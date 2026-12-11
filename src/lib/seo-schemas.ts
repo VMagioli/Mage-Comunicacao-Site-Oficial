@@ -125,9 +125,19 @@ export const MAGE_SERVICES_SCHEMA = {
       '@type': 'Offer',
       itemOffered: {
         '@type': 'Service',
-        name: 'Gestão de Perfil da Empresa no Google e SEO',
+        name: 'Gestão de Perfil da Empresa no Google, SEO, GEO e AEO',
         description:
-          'Criação, otimização e gestão do Perfil da Empresa no Google (Google Meu Negócio) integrada a estratégias de SEO técnico e local.',
+          'Criação, otimização e atualização contínua do Perfil da Empresa no Google (Google Meu Negócio) integrada a SEO, GEO e AEO para ranqueamento no Google e recomendação em IAs.',
+        areaServed: 'BR',
+      },
+    },
+    {
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Comercial, Automação e Agentes de IA',
+        description:
+          'Estruturação de processos comerciais, CRM, funis de vendas, automação comercial e Agentes de IA para atendimento e qualificação no WhatsApp e Telegram.',
         areaServed: 'BR',
       },
     },

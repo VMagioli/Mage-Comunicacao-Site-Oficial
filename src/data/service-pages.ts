@@ -8,7 +8,7 @@ export interface ServiceAeoSection {
 export interface ServiceAeoData {
   slug: string;
   badge: string;
-  accent: 'blue' | 'purple' | 'emerald';
+  accent: 'blue' | 'purple' | 'emerald' | 'cyan';
   title: string;
   metaTitle: string;
   metaDescription: string;
@@ -174,77 +174,150 @@ export const SERVICE_AEO_PAGES: ServiceAeoData[] = [
   },
   {
     slug: 'perfil-da-empresa-no-google-seo',
-    badge: 'Busca Local & SEO Técnico',
+    badge: 'Google Meu Negócio • SEO, GEO & AEO',
     accent: 'emerald',
-    title: 'Criação e Gestão de Perfil da Empresa no Google com SEO',
-    metaTitle: 'Gestão de Perfil da Empresa no Google (Google Meu Negócio) & SEO',
+    title: 'Gestão de Perfil da Empresa no Google, SEO, GEO e AEO',
+    metaTitle: 'Perfil da Empresa no Google, SEO, GEO e AEO para Empresas',
     metaDescription:
-      'Criação, otimização e gestão do Perfil da Empresa no Google (Google Meu Negócio) integrada a SEO local para gerar ligações, rotas e contatos orgânicos.',
+      'Criação, gestão e atualização do Perfil da Empresa no Google integrados a SEO, GEO e AEO para gerar visualizações, rotas, ligações e citações em IAs.',
     directAnswer:
-      'A MAGE Comunicação cria, otimiza e gerencia o Perfil da Empresa no Google (antigo Google Meu Negócio) integrado a estratégias de SEO local e técnico. O objetivo é posicionar sua marca nas buscas do Google e Google Maps exatamente no momento em que o cliente procura pelo seu serviço.',
+      'A MAGE Comunicação cria, otimiza e mantém atualizado o Perfil da Empresa no Google (Google Meu Negócio) integrado a estratégias de SEO, GEO e AEO. Assim, sua empresa aparece no topo do Google e do Google Maps para quem já busca seu serviço e passa a ser recomendada por inteligências artificiais como ChatGPT, Gemini e Perplexity.',
     deliverables: [
-      'Criação, verificação e blindagem do Perfil da Empresa no Google',
-      'Otimização de categorias primária/secundárias, descrição e serviços',
-      'Padronização NAP (Nome, Endereço e Telefone) entre Google e site',
-      'Rotina de postagens, fotos estratégicas e respostas a avaliações',
-      'Integração com links rastreáveis (UTM) e Google Analytics 4',
-      'SEO técnico e de conteúdo no site para reforçar autoridade local',
+      'Criação, verificação e otimização completa do Perfil da Empresa no Google',
+      'Gestão e atualização contínua (fotos, postagens, serviços e horários)',
+      'Estratégia para conquistar e responder avaliações 5 estrelas',
+      'SEO técnico e local para ranqueamento orgânico no Google e Maps',
+      'GEO e AEO: estruturação de dados e conteúdo para citação em IAs',
+      'Monitoramento de visualizações, ligações, rotas e cliques com UTM/GA4',
     ],
     sections: [
       {
-        question: 'Por que o Perfil da Empresa no Google gera clientes mais prontos para comprar?',
+        question: 'Quais benefícios reais de ter e manter o Perfil da Empresa no Google atualizado?',
         paragraphs: [
-          'Diferente das redes sociais — onde a pessoa está se distraindo —, quem pesquisa no Google ou no Google Maps já tem uma necessidade ativa naquele instante (como procurar um médico, clínica, escritório ou serviço próximo).',
-          'Um perfil bem estruturado, com categorias corretas, boas avaliações e informações atualizadas aparece no topo do mapa local e gera ligações, solicitações de rota e cliques diretos para o seu WhatsApp ou site todos os dias sem custo por clique.',
+          'Diferente das redes sociais — onde o público está apenas navegando —, quem pesquisa no Google ou no Google Maps já está pronto para contratar. Um perfil completo e atualizado com frequência aparece nas primeiras posições locais e gera ligações, solicitações de rota e cliques diretos para o seu WhatsApp ou site todos os dias sem pagar por clique.',
+          'Manter o perfil vivo com postagens, novas fotos, catálogo de serviços atualizado e respostas rápidas às avaliações envia sinais constantes de relevância ao algoritmo do Google, protege sua conta contra concorrentes e aumenta drasticamente a confiança de quem encontra sua empresa pela primeira vez.',
         ],
       },
       {
-        question: 'O que a MAGE faz na otimização e gestão mensal do Perfil no Google?',
+        question: 'O que são SEO, GEO e AEO e como eles multiplicam os resultados do Google?',
         paragraphs: [
-          'Começamos por uma auditoria completa: corrigimos categorias principais e secundárias, cadastramos cada serviço com palavras-chave reais de busca, ajustamos horários, área de cobertura, atributos e descrição estratégica.',
-          'Na gestão contínua, mantemos o perfil ativo com atualizações periódicas, fotos otimizadas, perguntas frequentes (FAQ no perfil), estratégia ética para conquistar novas avaliações 5 estrelas e monitoramento mensal dos termos que mais geram cliques.',
+          'SEO (Search Engine Optimization) posiciona seu site e seu perfil nas buscas tradicionais do Google. Já AEO (Answer Engine Optimization) e GEO (Generative Engine Optimization) estruturam seus conteúdos, FAQs e dados estruturados (Schema.org e llms.txt) para que buscadores de resposta e IAs generativas como Google Gemini, ChatGPT e Perplexity entendam sua autoridade e recomendem sua marca.',
+          'Na MAGE, unimos as três frentes com o Perfil da Empresa no Google para garantir que sua empresa seja encontrada tanto na busca tradicional quanto na busca conversacional por IA.',
         ],
       },
       {
-        question: 'Como o SEO do site potencializa o Perfil da Empresa no Google?',
+        question: 'O que está incluído na gestão contínua do Perfil da Empresa no Google na MAGE?',
         paragraphs: [
-          'O algoritmo local do Google cruza os sinais do seu Perfil no Maps com a relevância do seu site. Quando o site possui dados estruturados (Schema LocalBusiness/ProfessionalService), páginas focadas nos seus serviços e consistência de endereço e telefone, ambos sobem juntos nas pesquisas.',
-          'Além disso, usamos links com parâmetros UTM para medir exatamente quantos acessos e cliques no WhatsApp vieram do seu Perfil no Google.',
+          'Começamos por uma auditoria completa: definimos categorias primária e secundárias estratégicas, descrevemos cada serviço com palavras-chave reais de busca, padronizamos nome, endereço e telefone (NAP) entre o site e o Google e configuramos links com UTM para medir conversões no GA4.',
+          'No acompanhamento contínuo, realizamos atualizações periódicas, otimização visual de fotos, perguntas e respostas no perfil, rotina de avaliações e relatórios claros comparando a evolução de antes e depois.',
         ],
       },
       {
-        question: 'Empresas de atendimento remoto ou área de cobertura também podem usar o Google?',
+        question: 'Empresas com atendimento remoto ou área de cobertura também podem usar o Google?',
         paragraphs: [
-          'Sim. Mesmo negócios que atendem em domicílio, por hora marcada ou em toda uma região/estado podem configurar corretamente sua área de cobertura no Perfil da Empresa no Google sem precisar expor endereço residencial, seguindo integralmente as diretrizes do Google.',
+          'Sim. Negócios com atendimento em domicílio, por hora marcada ou atendimento remoto podem configurar sua área de cobertura corretamente no Perfil da Empresa no Google sem expor endereço residencial, seguindo 100% das diretrizes oficiais.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'Se minha empresa já tem perfil no Google, a MAGE faz a otimização?',
+        question: 'Se minha empresa já tem perfil no Google, a MAGE faz a otimização e gestão?',
         answer:
-          'Sim. A maioria dos perfis já existentes está subaproveitada — com categoria genérica, serviços vazios e zero rotina de atualização. Assumimos a otimização completa mantendo todo o histórico e avaliações já conquistadas.',
+          'Sim. A maioria dos perfis já existentes está subaproveitada — com categoria genérica, serviços vazios e sem atualizações. Assumimos a otimização e a gestão contínua preservando todo o histórico e as avaliações já conquistadas.',
       },
       {
-        question: 'Quanto tempo leva para melhorar o posicionamento no Google Maps?',
+        question: 'Por que não basta apenas criar o perfil e deixar parado?',
         answer:
-          'Muitas melhorias de descoberta e cliques aparecem já nas primeiras 3 a 6 semanas após a otimização estrutural. A consolidação nas primeiras posições locais evolui continuamente entre 60 e 90 dias com postagens, avaliações e SEO no site.',
+          'O algoritmo local do Google prioriza empresas ativas e confiáveis. Perfis sem atualizações, fotos novas ou respostas a avaliações perdem relevância rapidamente para concorrentes que mantêm o perfil gerenciado mês a mês.',
       },
       {
-        question: 'Posso acompanhar os resultados do meu Perfil no Google?',
+        question: 'Como acompanho o retorno do Perfil no Google e do SEO/GEO/AEO?',
         answer:
-          'Sim. Apresentamos comparativos claros de antes e depois com visualizações no Google e Maps, pesquisas realizadas, cliques no site/WhatsApp, ligações e solicitações de rota.',
+          'Entregamos comparativos transparentes de antes e depois com visualizações no Google e Maps, pesquisas realizadas, cliques no site e WhatsApp (via UTM/GA4), ligações, rotas e evolução de posicionamento orgânico.',
       },
       {
-        question: 'A MAGE ajuda caso o perfil esteja suspenso ou sem verificação?',
+        question: 'A MAGE ajuda caso o perfil esteja sem verificação ou precisando de adequação?',
         answer:
-          'Orientamos no processo de verificação oficial e adequação às diretrizes de nome, endereço e documentação exigidas pelo Google para manter o perfil seguro e ativo.',
+          'Sim. Orientamos no processo de verificação oficial e adequação às diretrizes de nome, categorias, endereço e documentação exigidas pelo Google para manter seu perfil seguro e ativo.',
       },
     ],
     relatedProjectsHref: '/projetos/perfil-google',
     relatedProjectsLabel: 'Ver cases e prints de Perfis no Google',
     contactType: 'web',
-    whatsappText: 'Olá! Quero saber mais sobre criação/gestão de Perfil da Empresa no Google e SEO.',
+    whatsappText: 'Olá! Quero saber mais sobre Gestão de Perfil da Empresa no Google, SEO, GEO e AEO.',
+  },
+  {
+    slug: 'comercial-e-automacao',
+    badge: 'Comercial, CRM & Agentes de IA',
+    accent: 'cyan',
+    title: 'Estruturação Comercial, Automação e Agentes de IA para Vendas',
+    metaTitle: 'Comercial, Automação de Vendas, CRM e Agentes de IA no WhatsApp',
+    metaDescription:
+      'Estruturamos funis de vendas, CRM, automação comercial e Agentes de IA para atendimento e qualificação no WhatsApp para sua empresa vender com previsibilidade.',
+    directAnswer:
+      'A frente de Comercial & Automação da MAGE Comunicação conecta o marketing ao fechamento de vendas: implantamos CRM, organizamos funis comerciais, criamos automações e desenvolvemos Agentes de IA para atendimento e qualificação no WhatsApp, Telegram e outros canais — reduzindo o tempo de resposta e aumentando a conversão de leads.',
+    deliverables: [
+      'Estratégia de vendas e desenho de funis digitais de conversão',
+      'Implantação e organização de CRM e pipelines comerciais',
+      'Automação comercial e integrações entre site, WhatsApp e planilhas/CRM',
+      'Agentes de IA para atendimento, triagem e qualificação de leads 24h',
+      'Canais de comunicação integrados com IA (WhatsApp, Telegram e mais)',
+      'Otimização de processos e treinamento prático de equipe comercial',
+    ],
+    sections: [
+      {
+        question: 'Por que gerar leads não basta sem um processo comercial e automação?',
+        paragraphs: [
+          'Muitas empresas investem em anúncios, redes sociais e Google, mas perdem vendas no atendimento: demoram horas para responder no WhatsApp, esquecem de fazer follow-up e não sabem em qual etapa cada oportunidade parou.',
+          'Ao estruturar CRM, cadências de acompanhamento e automações inteligentes, cada contato que chega pelo site, Google ou redes sociais é atendido em segundos, registrado automaticamente e conduzido até o agendamento ou fechamento.',
+        ],
+      },
+      {
+        question: 'Como funcionam os Agentes de IA para atendimento e vendas da MAGE?',
+        paragraphs: [
+          'Desenvolvemos agentes de inteligência artificial treinados especificamente com o tom de voz, serviços, regras e perguntas frequentes da sua empresa — nada de robôs engessados de "digite 1 ou 2".',
+          'O agente responde clientes 24 horas por dia no WhatsApp ou Telegram, tira dúvidas iniciais, qualifica o perfil do interessado e transfere o lead pronto (com resumo da conversa) para o seu time comercial ou agenda diretamente a reunião.',
+        ],
+      },
+      {
+        question: 'A MAGE ajuda a implantar CRM e treinar minha equipe comercial?',
+        paragraphs: [
+          'Sim. Ferramenta sem processo vira apenas mais uma tela abandonada. Mapeamos o seu funil real de vendas, configuramos as etapas no CRM de forma simples e objetiva e treinamos a equipe para usar o processo no dia a dia com clareza de metas e indicadores.',
+        ],
+      },
+      {
+        question: 'Como a automação comercial se integra ao restante do ecossistema MAGE?',
+        paragraphs: [
+          'Conectamos os formulários do seu site, cliques vindos do Google Meu Negócio e leads das redes sociais diretamente ao seu CRM e aos fluxos de atendimento automatizado. Assim você tem visão completa de ponta a ponta — da primeira busca até a venda concluída.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'O Agente de IA substitui minha equipe humana ou trabalha junto com ela?',
+        answer:
+          'Ele trabalha junto com a sua equipe: assume o atendimento imediato 24h, responde dúvidas repetitivas e faz a triagem inicial, liberando seus vendedores ou secretárias para focarem em negociações e atendimentos mais qualificados.',
+      },
+      {
+        question: 'Empresas pequenas ou profissionais liberais podem usar CRM e automação?',
+        answer:
+          'Sim. Inclusive quem opera com equipe enxuta é quem mais ganha tempo com automação comercial, porque evita perder mensagens fora do horário comercial e organiza todos os interessados sem depender de memória ou conversas perdidas no WhatsApp.',
+      },
+      {
+        question: 'Quais canais podem ser integrados com automação e IA?',
+        answer:
+          'Integramos WhatsApp, Telegram, formulários do site, landing pages, planilhas, Google Calendar e principais plataformas de CRM via APIs e webhooks sob medida para a sua operação.',
+      },
+      {
+        question: 'Como começar a estruturar a parte comercial e de automação na MAGE?',
+        answer:
+          'O primeiro passo é um diagnóstico estratégico onde mapeamos como seus leads chegam hoje, onde estão os gargalos de atendimento e qual combinação de processo, CRM e automação trará retorno mais rápido.',
+      },
+    ],
+    relatedProjectsHref: '/projetos',
+    relatedProjectsLabel: 'Conhecer projetos e cases da MAGE',
+    contactType: 'commercial',
+    whatsappText: 'Olá! Gostaria de saber mais sobre Comercial, Automação e Agentes de IA da MAGE.',
   },
 ];
 
